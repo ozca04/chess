@@ -1,18 +1,27 @@
 ﻿ChessGame game = new ChessGame();
 game.PrintBoard();
 System.Console.WriteLine("--------------------------------------------------");
-game.PlayTurn();
 
-
+while (!game.IsOver)
+{
+    game.PlayTurn();
+}
 
 class ChessGame
 {
     public void PlayTurn()
     {
         Console.Write("From: ");
-        var (fromRow, fromCol) = ChessGame.letterConverter();
+        string from = Console.ReadLine();
+        if (from == "q")
+        {
+            IsOver = true;
+            return;
+        }
+        var (fromRow, fromCol) = ChessGame.letterConverter(from);
         Console.Write("To: ");
-        var (toRow, toCol) = ChessGame.letterConverter();
+        string to = Console.ReadLine();
+        var (toRow, toCol) = ChessGame.letterConverter(to);
         MovePiece(fromRow, fromCol, toRow, toCol);
         PrintBoard();
     }
@@ -59,13 +68,12 @@ class ChessGame
         _board[toRow, toColumn] = _board[fromRow, fromColumn];
         _board[fromRow, fromColumn] = '.';
     }
-    public static (int, int) letterConverter()
+
+    public static (int, int) letterConverter(string square)
     {
-        string userInput = Console.ReadLine();
-
-        return ('8' - userInput[1], userInput[0] - 'a');
+        return ('8' - square[1], square[0] - 'a');
     }
-
+    public bool IsOver { get; private set; }
 
 }
 
