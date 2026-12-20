@@ -1,11 +1,22 @@
 ﻿ChessGame game = new ChessGame();
 game.PrintBoard();
-game.MovePiece(6, 4, 4, 4);
 System.Console.WriteLine("--------------------------------------------------");
-game.PrintBoard();
+game.PlayTurn();
+
+
 
 class ChessGame
 {
+    public void PlayTurn()
+    {
+        Console.Write("From: ");
+        var (fromRow, fromCol) = ChessGame.letterConverter();
+        Console.Write("To: ");
+        var (toRow, toCol) = ChessGame.letterConverter();
+        MovePiece(fromRow, fromCol, toRow, toCol);
+        PrintBoard();
+    }
+
     // char[][] chess_Board =
     // [
     //     ['r', 'n', 'b', 'q', 'k', 'b', 'n', 'r'],
@@ -48,5 +59,13 @@ class ChessGame
         _board[toRow, toColumn] = _board[fromRow, fromColumn];
         _board[fromRow, fromColumn] = '.';
     }
+    public static (int, int) letterConverter()
+    {
+        string userInput = Console.ReadLine();
+
+        return ('8' - userInput[1], userInput[0] - 'a');
+    }
+
+
 }
 
