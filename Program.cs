@@ -25,7 +25,7 @@ class ChessGame
     {
         for (int row = 0; row < 8; row++)
         {
-            Console.Write(8 - row + " ");
+            Console.Write(8 - row + "|" + " ");
             for (int col = 0; col < 8; col++)
             {
                 Console.Write(_board[row, col] + " ");
@@ -33,7 +33,8 @@ class ChessGame
             }
             Console.WriteLine(); //to break the lines, otherwise all 64 squares would end up in one line. 
         }
-        Console.WriteLine("  " + "a b c d e f g h ");
+        Console.WriteLine("   " + "---------------");
+        Console.WriteLine("   " + "a b c d e f g h ");
 
     }
     //Moves
@@ -46,6 +47,8 @@ class ChessGame
     public void PlayTurn()
     {
         int fromRow, fromCol;
+        if (whitesMove) Console.WriteLine("White to move ");
+        else Console.WriteLine("Black to move ");
         Console.Write("From: ");
         string from = Console.ReadLine();
         if (from == "q")
@@ -69,11 +72,15 @@ class ChessGame
             return;
         }
         (toRow, toCol) = LetterConverter(to);
-
-
         //check the turns, and make the play.
+        if (!IsLegalMove(fromRow, fromCol, toRow, toCol))
+        {
+            Console.WriteLine("Illegal move!");
+            return;
+        }
         if (whitesMove == true)
         {
+
             if (char.IsUpper(_board[fromRow, fromCol]))
             {
                 MovePiece(fromRow, fromCol, toRow, toCol);
@@ -101,6 +108,23 @@ class ChessGame
 
         PrintBoard();
     }
+
+    private bool IsLegalMove(int fromRow, int fromCol, int toRow, int toCol)
+    {
+        int rows = Math.Abs(toRow - fromRow);
+        int cols = Math.Abs(toCol - fromCol);
+        char piece = _board[fromRow, fromCol];
+        if (piece == 'n' || piece == 'N')
+        {
+            if ((rows == 2 && cols == 1) || (rows == 1 && cols == 2))
+            {
+                return true;
+            }
+            return false;
+        }
+        return true;
+    }
+
     // Move tracker. 
     public bool whitesMove { get; private set; } = true;
     //
