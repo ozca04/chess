@@ -37,8 +37,15 @@ class ChessGame
 
     }
     //Moves
+    private bool InputChecker4Moves(string input)
+    {
+        char[] letters = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
+        return input.Length == 2 && letters.Contains(input[0]) && '0' < input[1] && input[1] < '9';
+    }
+
     public void PlayTurn()
     {
+        int fromRow, fromCol;
         Console.Write("From: ");
         string from = Console.ReadLine();
         if (from == "q")
@@ -46,11 +53,23 @@ class ChessGame
             IsOver = true;
             return;
         }
-        var (fromRow, fromCol) = LetterConverter(from);
+        if (InputChecker4Moves(from) == false)
+        {
+            Console.WriteLine("Bad input!");
+            return;
+        }
+        (fromRow, fromCol) = LetterConverter(from);
 
+        int toRow, toCol;
         Console.Write("To: ");
         string to = Console.ReadLine();
-        var (toRow, toCol) = LetterConverter(to);
+        if (InputChecker4Moves(to) == false)
+        {
+            Console.WriteLine("Bad input!");
+            return;
+        }
+        (toRow, toCol) = LetterConverter(to);
+
 
         //check the turns, and make the play.
         if (whitesMove == true)
@@ -85,12 +104,12 @@ class ChessGame
     // Move tracker. 
     public bool whitesMove { get; private set; } = true;
     //
-    public void MovePiece(int fromRow, int fromColumn, int toRow, int toColumn)
+    private void MovePiece(int fromRow, int fromColumn, int toRow, int toColumn)
     {
         _board[toRow, toColumn] = _board[fromRow, fromColumn];
         _board[fromRow, fromColumn] = '.';
     }
-    public static (int, int) LetterConverter(string square)
+    private static (int, int) LetterConverter(string square)
     {
         return ('8' - square[1], square[0] - 'a');
     }
