@@ -9,34 +9,7 @@ while (!game.IsOver)
 
 class ChessGame
 {
-    public void PlayTurn()
-    {
-        Console.Write("From: ");
-        string from = Console.ReadLine();
-        if (from == "q")
-        {
-            IsOver = true;
-            return;
-        }
-        var (fromRow, fromCol) = ChessGame.letterConverter(from);
-        Console.Write("To: ");
-        string to = Console.ReadLine();
-        var (toRow, toCol) = ChessGame.letterConverter(to);
-        MovePiece(fromRow, fromCol, toRow, toCol);
-        PrintBoard();
-    }
-
-    // char[][] chess_Board =
-    // [
-    //     ['r', 'n', 'b', 'q', 'k', 'b', 'n', 'r'],
-    //     ['p', 'p', 'p', 'p', 'p', 'p', 'p', 'p'],
-    //     ['.', '.', '.', '.', '.', '.', '.', '.'],
-    //     ['.', '.', '.', '.', '.', '.', '.', '.'],
-    //     ['.', '.', '.', '.', '.', '.', '.', '.'],
-    //     ['.', '.', '.', '.', '.', '.', '.', '.'],
-    //     ['P', 'P', 'P', 'P', 'P', 'P', 'P', 'P'],
-    //     ['R', 'N', 'B', 'Q', 'K', 'B', 'N', 'R']
-    // ];
+    //Board
     char[,] _board =
     {
         {'r', 'n', 'b', 'q', 'k', 'b', 'n', 'r'},
@@ -63,16 +36,67 @@ class ChessGame
         Console.WriteLine("  " + "a b c d e f g h ");
 
     }
+    //Moves
+    public void PlayTurn()
+    {
+        Console.Write("From: ");
+        string from = Console.ReadLine();
+        if (from == "q")
+        {
+            IsOver = true;
+            return;
+        }
+        var (fromRow, fromCol) = LetterConverter(from);
+
+        Console.Write("To: ");
+        string to = Console.ReadLine();
+        var (toRow, toCol) = LetterConverter(to);
+
+        //check the turns, and make the play.
+        if (whitesMove == true)
+        {
+            if (char.IsUpper(_board[fromRow, fromCol]))
+            {
+                MovePiece(fromRow, fromCol, toRow, toCol);
+                whitesMove = !whitesMove;
+            }
+            else
+            {
+                Console.WriteLine("That's not your piece. White to move.");
+                return;
+            }
+        }
+        else
+        {
+            if (char.IsLower(_board[fromRow, fromCol]))
+            {
+                MovePiece(fromRow, fromCol, toRow, toCol);
+                whitesMove = !whitesMove;
+            }
+            else
+            {
+                Console.WriteLine("That's not your piece. Black to move.");
+                return;
+            }
+        }
+
+        PrintBoard();
+    }
+    // Move tracker. 
+    public bool whitesMove { get; private set; } = true;
+    //
     public void MovePiece(int fromRow, int fromColumn, int toRow, int toColumn)
     {
         _board[toRow, toColumn] = _board[fromRow, fromColumn];
         _board[fromRow, fromColumn] = '.';
     }
-
-    public static (int, int) letterConverter(string square)
+    public static (int, int) LetterConverter(string square)
     {
         return ('8' - square[1], square[0] - 'a');
     }
+
+
+    // End conditions. 
     public bool IsOver { get; private set; }
 
 }
