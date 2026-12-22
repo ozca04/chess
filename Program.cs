@@ -25,7 +25,7 @@ class ChessGame
     {
         for (int row = 0; row < 8; row++)
         {
-            Console.Write(8 - row + " ");
+            Console.Write(8 - row + "|" + " ");
             for (int col = 0; col < 8; col++)
             {
                 Console.Write(_board[row, col] + " ");
@@ -33,7 +33,8 @@ class ChessGame
             }
             Console.WriteLine(); //to break the lines, otherwise all 64 squares would end up in one line. 
         }
-        Console.WriteLine("  " + "a b c d e f g h ");
+        Console.WriteLine("   " + "---------------");
+        Console.WriteLine("   " + "a b c d e f g h ");
 
     }
     //Moves
@@ -46,6 +47,8 @@ class ChessGame
     public void PlayTurn()
     {
         int fromRow, fromCol;
+        if (whitesMove) Console.WriteLine("White to move ");
+        else Console.WriteLine("Black to move ");
         Console.Write("From: ");
         string from = Console.ReadLine();
         if (from == "q")
