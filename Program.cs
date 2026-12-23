@@ -153,6 +153,16 @@ class ChessGame
             }
             return false;
         }
+        //Bishop movement. 
+        if (piece == 'b' || piece == 'B')
+        {
+            bool diagonalLine = (rows == cols) && rows > 0;
+            if (diagonalLine && IsPathClear(fromRow, fromCol, toRow, toCol))
+            {
+                return true;
+            }
+            return false;
+        }
         return true;
 
     }
