@@ -125,7 +125,7 @@ class ChessGame
         int rows = Math.Abs(toRow - fromRow);
         int cols = Math.Abs(toCol - fromCol);
         char piece = _board[fromRow, fromCol];
-        //knight movement.
+        //Knight movement.
         if (piece == 'n' || piece == 'N')
         {
             if ((rows == 2 && cols == 1) || (rows == 1 && cols == 2))
@@ -134,6 +134,7 @@ class ChessGame
             }
             return false;
         }
+        //King movement. 
         if (piece == 'k' || piece == 'K')
         {
             if ((rows == 1 && cols == 1) || (rows == 0 && cols == 1) || (rows == 1 && cols == 0))
@@ -142,9 +143,35 @@ class ChessGame
             }
             return false;
         }
+        //Rook movement.
+        if (piece == 'r' || piece == 'R')
+        {
+            bool straightLine = (rows == 0 || cols == 0) && rows + cols > 0;
+            if (straightLine && IsPathClear(fromRow, fromCol, toRow, toCol))
+            {
+                return true;
+            }
+            return false;
+        }
+        return true;
+
+    }
+    private bool IsPathClear(int fromRow, int fromCol, int toRow, int toCol)
+    {
+        int rowStep = Math.Sign(toRow - fromRow);
+        int colStep = Math.Sign(toCol - fromCol);
+
+        int row = fromRow + rowStep;                // start one square AFTER the piece
+        int col = fromCol + colStep;
+
+        while (row != toRow || col != toCol)        // stop when we reach the target
+        {
+            if (_board[row, col] != '.') return false;   // something is in the way
+            row += rowStep;                         // take one more step
+            col += colStep;
+        }
         return true;
     }
-
     // Move tracker. 
     public bool whitesMove { get; private set; } = true;
     //
