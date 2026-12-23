@@ -37,6 +37,8 @@ class ChessGame
         Console.WriteLine("   " + "a b c d e f g h ");
 
     }
+
+
     //Moves
     private bool InputChecker4Moves(string input)
     {
@@ -62,6 +64,12 @@ class ChessGame
             return;
         }
         (fromRow, fromCol) = LetterConverter(from);
+        //is it your piece?
+        if (!IsOwnPiece(fromRow, fromCol))
+        {
+            Console.WriteLine("That's not your piece!");
+            return;
+        }
 
         int toRow, toCol;
         Console.Write("To: ");
@@ -72,7 +80,7 @@ class ChessGame
             return;
         }
         (toRow, toCol) = LetterConverter(to);
-        //check the turns, and make the play.
+        //check the move, and make the play.
         if (!IsLegalMove(fromRow, fromCol, toRow, toCol))
         {
             Console.WriteLine("Illegal move!");
@@ -83,43 +91,32 @@ class ChessGame
             Console.WriteLine("You can't capture your own piece!");
             return;
         }
-        if (whitesMove == true)
-        {
-
-            if (char.IsUpper(_board[fromRow, fromCol]))
-            {
-                MovePiece(fromRow, fromCol, toRow, toCol);
-                whitesMove = !whitesMove;
-            }
-            else
-            {
-                Console.WriteLine("That's not your piece. White to move.");
-                return;
-            }
-        }
-        else
-        {
-            if (char.IsLower(_board[fromRow, fromCol]))
-            {
-                MovePiece(fromRow, fromCol, toRow, toCol);
-                whitesMove = !whitesMove;
-            }
-            else
-            {
-                Console.WriteLine("That's not your piece. Black to move.");
-                return;
-            }
-        }
+        if (IsGameOver(toRow, toCol)) IsOver = true;
+        MovePiece(fromRow, fromCol, toRow, toCol);
+        whitesMove = !whitesMove;
         PrintBoard();
     }
-    //can take own piece?
+
+    //is the piece on this square mine?
     private bool IsOwnPiece(int row, int col)
     {
         char piece = _board[row, col];
         if (whitesMove) return char.IsUpper(piece);
         return char.IsLower(piece);
     }
-    //knight movement 
+
+    private bool IsGameOver(int toRow, int toCol)
+    {
+        char to = _board[toRow, toCol];
+        if (to == 'k' || to == 'K')
+        {
+            Console.WriteLine(whitesMove ? "White won!" : "Black won!");
+            return true;
+        }
+        return false;
+    }
+
+    //How pieces move. 
     private bool IsLegalMove(int fromRow, int fromCol, int toRow, int toCol)
     {
         int rows = Math.Abs(toRow - fromRow);
@@ -197,10 +194,11 @@ class ChessGame
             }
             return false;
         }
-
-
         return true;
     }
+
+
+    //Check if the path clear for, Queen, Bishop and Rook. 
     private bool IsPathClear(int fromRow, int fromCol, int toRow, int toCol)
     {
         int rowStep = Math.Sign(toRow - fromRow);
@@ -217,14 +215,18 @@ class ChessGame
         }
         return true;
     }
+
+
     // Move tracker. 
     public bool whitesMove { get; private set; } = true;
-    //
+
+    //What actually makes the piece move. 
     private void MovePiece(int fromRow, int fromColumn, int toRow, int toColumn)
     {
         _board[toRow, toColumn] = _board[fromRow, fromColumn];
         _board[fromRow, fromColumn] = '.';
     }
+    //To convert letter to usable numbers 
     private static (int, int) LetterConverter(string square)
     {
         return ('8' - square[1], square[0] - 'a');
