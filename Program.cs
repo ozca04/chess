@@ -125,6 +125,8 @@ class ChessGame
         int rows = Math.Abs(toRow - fromRow);
         int cols = Math.Abs(toCol - fromCol);
         char piece = _board[fromRow, fromCol];
+        bool straightLine = (rows == 0 || cols == 0) && rows + cols > 0;
+        bool diagonalLine = (rows == cols) && rows > 0;
         //Knight movement.
         if (piece == 'n' || piece == 'N')
         {
@@ -146,7 +148,6 @@ class ChessGame
         //Rook movement.
         if (piece == 'r' || piece == 'R')
         {
-            bool straightLine = (rows == 0 || cols == 0) && rows + cols > 0;
             if (straightLine && IsPathClear(fromRow, fromCol, toRow, toCol))
             {
                 return true;
@@ -156,15 +157,24 @@ class ChessGame
         //Bishop movement. 
         if (piece == 'b' || piece == 'B')
         {
-            bool diagonalLine = (rows == cols) && rows > 0;
             if (diagonalLine && IsPathClear(fromRow, fromCol, toRow, toCol))
             {
                 return true;
             }
             return false;
         }
-        return true;
+        //Queen movement.
+        if (piece == 'q' || piece == 'Q')
+        {
+            if ((straightLine || diagonalLine) && IsPathClear(fromRow, fromCol, toRow, toCol))
+            {
+                return true;
+            }
+            return false;
+        }
 
+
+        return true;
     }
     private bool IsPathClear(int fromRow, int fromCol, int toRow, int toCol)
     {
