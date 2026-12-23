@@ -125,9 +125,18 @@ class ChessGame
         int rows = Math.Abs(toRow - fromRow);
         int cols = Math.Abs(toCol - fromCol);
         char piece = _board[fromRow, fromCol];
+        //knight movement.
         if (piece == 'n' || piece == 'N')
         {
             if ((rows == 2 && cols == 1) || (rows == 1 && cols == 2))
+            {
+                return true;
+            }
+            return false;
+        }
+        if (piece == 'k' || piece == 'K')
+        {
+            if ((rows == 1 && cols == 1) || (rows == 0 && cols == 1) || (rows == 1 && cols == 0))
             {
                 return true;
             }
