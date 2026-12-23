@@ -172,6 +172,31 @@ class ChessGame
             }
             return false;
         }
+        //Pawn movement.
+        if (piece == 'p' || piece == 'P')
+        {
+            int direction = char.IsUpper(piece) ? -1 : 1;
+            int startRow = char.IsUpper(piece) ? 6 : 1;
+            int rowDiff = toRow - fromRow;
+            char target = _board[toRow, toCol];
+
+            //One step forward.
+            if (cols == 0 && rowDiff == direction && target == '.')
+            {
+                return true;
+            }
+            //Two steps forward from the start.
+            if (cols == 0 && fromRow == startRow && rowDiff == 2 * direction && target == '.' && _board[fromRow + direction, fromCol] == '.')
+            {
+                return true;
+            }
+            //Diagonal capture.
+            if (cols == 1 && rowDiff == direction && target != '.')
+            {
+                return true;
+            }
+            return false;
+        }
 
 
         return true;
