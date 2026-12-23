@@ -78,6 +78,11 @@ class ChessGame
             Console.WriteLine("Illegal move!");
             return;
         }
+        if (IsOwnPiece(toRow, toCol))
+        {
+            Console.WriteLine("You can't capture your own piece!");
+            return;
+        }
         if (whitesMove == true)
         {
 
@@ -105,10 +110,16 @@ class ChessGame
                 return;
             }
         }
-
         PrintBoard();
     }
-
+    //can take own piece?
+    private bool IsOwnPiece(int row, int col)
+    {
+        char piece = _board[row, col];
+        if (whitesMove) return char.IsUpper(piece);
+        return char.IsLower(piece);
+    }
+    //knight movement 
     private bool IsLegalMove(int fromRow, int fromCol, int toRow, int toCol)
     {
         int rows = Math.Abs(toRow - fromRow);
