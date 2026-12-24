@@ -96,6 +96,10 @@ class ChessGame
             return;
         }
         (toRow, toCol) = LetterConverter(to);
+        MakeMove(fromRow, fromCol, toRow, toCol);
+    }
+    public void MakeMove(int fromRow, int fromCol, int toRow, int toCol)
+    {
         //check the move, and make the play.
         if (!IsLegalMove(fromRow, fromCol, toRow, toCol))
         {
