@@ -98,6 +98,9 @@ class ChessGame
         (toRow, toCol) = LetterConverter(to);
         MakeMove(fromRow, fromCol, toRow, toCol);
     }
+    // 
+    // 
+    // 
     public void MakeMove(int fromRow, int fromCol, int toRow, int toCol)
     {
         //check the move, and make the play.
@@ -111,11 +114,25 @@ class ChessGame
             Console.WriteLine("You can't capture your own piece!");
             return;
         }
-        if (IsGameOver(toRow, toCol)) IsOver = true;
+        bool whiteMoved = whitesMove; //save who is moving, ApplyMove switches the turn.
+        ApplyMove(fromRow, fromCol, toRow, toCol);
+        PrintBoard();
+        if (IsOver) Console.WriteLine(whiteMoved ? "White won!" : "Black won!");
+    }
+
+    //Makes the move silently, no printing and no checks.
+    public void ApplyMove(int fromRow, int fromCol, int toRow, int toCol)
+    {
+        if (IsGameOver(toRow, toCol))
+        {
+            IsOver = true;
+        }
         MovePiece(fromRow, fromCol, toRow, toCol);
         whitesMove = !whitesMove;
-        PrintBoard();
     }
+    // 
+    // 
+    // 
 
     //is the piece on this square mine?
     private bool IsOwnPiece(int row, int col)
@@ -130,7 +147,6 @@ class ChessGame
         char to = _board[toRow, toCol];
         if (to == 'k' || to == 'K')
         {
-            Console.WriteLine(whitesMove ? "White won!" : "Black won!");
             return true;
         }
         return false;
