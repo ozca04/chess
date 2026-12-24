@@ -251,6 +251,11 @@ class ChessGame
     {
         return ('8' - square[1], square[0] - 'a');
     }
+    //To convert numbers back to a square, like "e4"
+    public static string SquareName(int row, int col)
+    {
+        return (char)('a' + col) + (8 - row).ToString();
+    }
 
 
     // End conditions. 
