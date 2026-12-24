@@ -261,4 +261,9 @@ class ChessGame
     // End conditions. 
     public bool IsOver { get; private set; }
 
+    public char GetPiece(int row, int col)
+    {
+        return _board[row, col];
+    }
+
 }
