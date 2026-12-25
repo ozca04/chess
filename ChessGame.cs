@@ -98,9 +98,6 @@ class ChessGame
         (toRow, toCol) = LetterConverter(to);
         MakeMove(fromRow, fromCol, toRow, toCol);
     }
-    // 
-    // 
-    // 
     public void MakeMove(int fromRow, int fromCol, int toRow, int toCol)
     {
         //check the move, and make the play.
@@ -121,18 +118,24 @@ class ChessGame
     }
 
     //Makes the move silently, no printing and no checks.
-    public void ApplyMove(int fromRow, int fromCol, int toRow, int toCol)
+    public char ApplyMove(int fromRow, int fromCol, int toRow, int toCol)
     {
+        char takenPiece = _board[toRow, toCol];
         if (IsGameOver(toRow, toCol))
         {
             IsOver = true;
         }
         MovePiece(fromRow, fromCol, toRow, toCol);
         whitesMove = !whitesMove;
+        return takenPiece;
     }
-    // 
-    // 
-    // 
+    public void UndoMove(int fromRow, int fromCol, int toRow, int toCol, char takenPiece)
+    {
+        MovePiece(toRow, toCol, fromRow, fromCol);
+        _board[toRow, toCol] = takenPiece;
+        whitesMove = !whitesMove;
+        IsOver = false;
+    }
 
     //is the piece on this square mine?
     private bool IsOwnPiece(int row, int col)
