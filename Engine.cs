@@ -1,3 +1,4 @@
+
 class Engine
 {
     private Random _random = new Random();
@@ -37,5 +38,22 @@ class Engine
             return legalMoves[n];
         }
         return bestMove;
+    }
+    //Who's winning? Adds up white's pieces and subtracts black's, so above 0 white winning.
+    public int Evaluate(ChessGame game)
+    {
+        char piece = '.';
+        int value = 0;
+        for (int row = 0; row < 8; row++)
+        {
+            for (int col = 0; col < 8; col++)
+            {
+                piece = game.GetPiece(row, col);
+                if (char.IsUpper(piece)) value += GetPieceValue(piece);
+                else value -= GetPieceValue(piece);
+            }
+
+        }
+        return value;
     }
 }
