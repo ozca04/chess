@@ -20,24 +20,28 @@ class Engine
     //Random move picer. 
     public (int, int, int, int) PickMove(ChessGame game)
     {
-        int bestValue = 0;
-        (int, int, int, int) bestMove = (0, 0, 0, 0);
+        int bestScore = int.MaxValue;
+        List<(int, int, int, int)> bestMoves = new List<(int, int, int, int)>();
         List<(int, int, int, int)> legalMoves = game.GetLegalMoves();
         foreach (var (fromRow, fromCol, toRow, toCol) in legalMoves)
         {
-            int value = GetPieceValue(game.GetPiece(toRow, toCol));
-            if (value > bestValue)
+            char takenPiece = game.ApplyMove(fromRow, fromCol, toRow, toCol);
+            int score = WorstMove(game);
+            game.UndoMove(fromRow, fromCol, toRow, toCol, takenPiece);
+            if (score < bestScore)
             {
-                bestValue = value;
-                bestMove = (fromRow, fromCol, toRow, toCol);
+                bestScore = score;
+                bestMoves.Clear();
+                bestMoves.Add((fromRow, fromCol, toRow, toCol));
+            }
+            else if (score == bestScore)
+            {
+                bestMoves.Add((fromRow, fromCol, toRow, toCol));
             }
         }
-        if (bestValue == 0)
-        {
-            int n = _random.Next(legalMoves.Count);
-            return legalMoves[n];
-        }
-        return bestMove;
+        //All of these are equally good, so pick any.
+        int n = _random.Next(bestMoves.Count);
+        return bestMoves[n];
     }
     //Who's winning? Adds up white's pieces and subtracts black's, so above 0 white winning.
     public int Evaluate(ChessGame game)
@@ -56,4 +60,18 @@ class Engine
         }
         return value;
     }
+    private int WorstMove(ChessGame game)
+    {
+        if (game.IsOver) return Evaluate(game);
+        int worst = int.MinValue;
+        foreach (var (fromRow, fromCol, toRow, toCol) in game.GetLegalMoves())
+        {
+            char takenPiece = game.ApplyMove(fromRow, fromCol, toRow, toCol);
+            int score = Evaluate(game);
+            game.UndoMove(fromRow, fromCol, toRow, toCol, takenPiece);
+            if (score > worst) worst = score;
+        }
+        return worst;
+    }
+
 }
