@@ -26,7 +26,7 @@ class Engine
         foreach (var (fromRow, fromCol, toRow, toCol) in legalMoves)
         {
             char takenPiece = game.ApplyMove(fromRow, fromCol, toRow, toCol);
-            int score = Search(game, 5);
+            int score = Search(game, 4, int.MinValue, int.MaxValue);
             game.UndoMove(fromRow, fromCol, toRow, toCol, takenPiece);
             if (score < bestScore)
             {
@@ -73,23 +73,27 @@ class Engine
     //     }
     //     return worst;
     // }
-    private int Search(ChessGame game, int depth)
+    private int Search(ChessGame game, int depth, int alpha, int beta)
     {
         if (game.IsOver || depth == 0) return Evaluate(game);
         int best = game.whitesMove ? int.MinValue : int.MaxValue;
         foreach (var (fromRow, fromCol, toRow, toCol) in game.GetLegalMoves())
         {
             char takenPiece = game.ApplyMove(fromRow, fromCol, toRow, toCol);
-            int score = Search(game, depth - 1);
+            int score = Search(game, depth - 1, alpha, beta);
             game.UndoMove(fromRow, fromCol, toRow, toCol, takenPiece);
             if (game.whitesMove)
             {
                 if (score > best) best = score;
+                if (best > alpha) alpha = best;
+
             }
             else
             {
                 if (score < best) best = score;
+                if (best < beta) beta = best;
             }
+            if (beta <= alpha) break;
         }
         return best;
     }
