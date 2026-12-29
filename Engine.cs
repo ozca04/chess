@@ -1,4 +1,3 @@
-
 class Engine
 {
     private Random _random = new Random();
@@ -20,13 +19,13 @@ class Engine
     //Random move picer. 
     public (int, int, int, int) PickMove(ChessGame game)
     {
-        int bestScore = int.MaxValue;
+        int bestScore = 100000;
         List<(int, int, int, int)> bestMoves = new List<(int, int, int, int)>();
         List<(int, int, int, int)> legalMoves = game.GetLegalMoves();
         foreach (var (fromRow, fromCol, toRow, toCol) in legalMoves)
         {
             char takenPiece = game.ApplyMove(fromRow, fromCol, toRow, toCol);
-            int score = Search(game, 4, int.MinValue, int.MaxValue);
+            int score = Search(game, 4, int.MinValue, bestScore + 1);
             game.UndoMove(fromRow, fromCol, toRow, toCol, takenPiece);
             if (score < bestScore)
             {
@@ -60,24 +59,13 @@ class Engine
         }
         return value;
     }
-    // private int WorstMove(ChessGame game)
-    // {
-    //     if (game.IsOver) return Evaluate(game);
-    //     int worst = int.MinValue;
-    //     foreach (var (fromRow, fromCol, toRow, toCol) in game.GetLegalMoves())
-    //     {
-    //         char takenPiece = game.ApplyMove(fromRow, fromCol, toRow, toCol);
-    //         int score = Evaluate(game);
-    //         game.UndoMove(fromRow, fromCol, toRow, toCol, takenPiece);
-    //         if (score > worst) worst = score;
-    //     }
-    //     return worst;
-    // }
     private int Search(ChessGame game, int depth, int alpha, int beta)
     {
         if (game.IsOver || depth == 0) return Evaluate(game);
+        List<(int, int, int, int)> legalMoves = game.GetLegalMoves();
+        if (legalMoves.Count == 0) return 0;
         int best = game.whitesMove ? int.MinValue : int.MaxValue;
-        foreach (var (fromRow, fromCol, toRow, toCol) in game.GetLegalMoves())
+        foreach (var (fromRow, fromCol, toRow, toCol) in legalMoves)
         {
             char takenPiece = game.ApplyMove(fromRow, fromCol, toRow, toCol);
             int score = Search(game, depth - 1, alpha, beta);
@@ -86,7 +74,6 @@ class Engine
             {
                 if (score > best) best = score;
                 if (best > alpha) alpha = best;
-
             }
             else
             {
@@ -97,5 +84,4 @@ class Engine
         }
         return best;
     }
-
 }
