@@ -68,8 +68,9 @@ class ChessGame
         if (whitesMove) Console.WriteLine("White to move ");
         else Console.WriteLine("Black to move ");
         Console.Write("From: ");
-        string from = Console.ReadLine();
-        if (from == "q")
+        string? from = Console.ReadLine();
+        //if we dont put null here, a bad input loops the "from: "
+        if (from == "q" || from == null)
         {
             IsOver = true;
             return;
@@ -80,7 +81,7 @@ class ChessGame
             return;
         }
         (fromRow, fromCol) = LetterConverter(from);
-        //is it your piece?
+        //is it my piece?
         if (!IsOwnPiece(fromRow, fromCol))
         {
             Console.WriteLine("That's not your piece!");
@@ -89,7 +90,12 @@ class ChessGame
 
         int toRow, toCol;
         Console.Write("To: ");
-        string to = Console.ReadLine();
+        string? to = Console.ReadLine();
+        if (to == "q" || to == null)
+        {
+            IsOver = true;
+            return;
+        }
         if (InputChecker4Moves(to) == false)
         {
             Console.WriteLine("Bad input!");

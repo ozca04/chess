@@ -5,6 +5,11 @@ System.Console.WriteLine("--------------------------------------------------");
 
 while (!game.IsOver)
 {
+    if (game.GetLegalMoves().Count == 0)
+    {
+        System.Console.WriteLine("Draw!");
+        break;
+    }
     if (game.whitesMove)
     {
         game.PlayTurn();
