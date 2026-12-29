@@ -20,13 +20,13 @@ class Engine
     //Random move picer. 
     public (int, int, int, int) PickMove(ChessGame game)
     {
-        int bestScore = int.MaxValue;
+        int bestScore = 100000;
         List<(int, int, int, int)> bestMoves = new List<(int, int, int, int)>();
         List<(int, int, int, int)> legalMoves = game.GetLegalMoves();
         foreach (var (fromRow, fromCol, toRow, toCol) in legalMoves)
         {
             char takenPiece = game.ApplyMove(fromRow, fromCol, toRow, toCol);
-            int score = Search(game, 4, int.MinValue, int.MaxValue);
+            int score = Search(game, 4, int.MinValue, bestScore + 1);
             game.UndoMove(fromRow, fromCol, toRow, toCol, takenPiece);
             if (score < bestScore)
             {
