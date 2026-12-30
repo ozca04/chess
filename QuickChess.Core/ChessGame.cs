@@ -1,4 +1,4 @@
-class ChessGame
+public class ChessGame
 {
     //Board
     private char[,] _board =

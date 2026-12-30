@@ -1,4 +1,4 @@
-class Engine
+public class Engine
 {
     private Random _random = new Random();
     //Pieces values.
