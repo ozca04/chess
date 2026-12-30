@@ -12,22 +12,6 @@ public class ChessGame
         {'P', 'P', 'P', 'P', 'P', 'P', 'P', 'P'},
         {'R', 'N', 'B', 'Q', 'K', 'B', 'N', 'R'},
     };
-    public void PrintBoard()
-    {
-        for (int row = 0; row < 8; row++)
-        {
-            Console.Write(8 - row + "|" + " ");
-            for (int col = 0; col < 8; col++)
-            {
-                Console.Write(_board[row, col] + " ");
-
-            }
-            Console.WriteLine(); //to break the lines, otherwise all 64 squares would end up in one line. 
-        }
-        Console.WriteLine("   " + "---------------");
-        Console.WriteLine("   " + "a b c d e f g h ");
-
-    }
 
     //All the legal moves. 
     public List<(int, int, int, int)> GetLegalMoves()
@@ -55,72 +39,14 @@ public class ChessGame
         return moves;
     }
 
-    //Moves
-    private bool InputChecker4Moves(string input)
+    public MoveResult MakeMove(int fromRow, int fromCol, int toRow, int toCol)
     {
-        char[] letters = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
-        return input.Length == 2 && letters.Contains(input[0]) && '0' < input[1] && input[1] < '9';
-    }
-
-    public void PlayTurn()
-    {
-        int fromRow, fromCol;
-        if (whitesMove) Console.WriteLine("White to move ");
-        else Console.WriteLine("Black to move ");
-        Console.Write("From: ");
-        string? from = Console.ReadLine();
-        //if we dont put null here, a bad input loops the "from: "
-        if (from == "q" || from == null)
-        {
-            IsOver = true;
-            return;
-        }
-        if (InputChecker4Moves(from) == false)
-        {
-            Console.WriteLine("Bad input!");
-            return;
-        }
-        (fromRow, fromCol) = LetterConverter(from);
-        //is it my piece?
-        if (!IsOwnPiece(fromRow, fromCol))
-        {
-            Console.WriteLine("That's not your piece!");
-            return;
-        }
-
-        int toRow, toCol;
-        Console.Write("To: ");
-        string? to = Console.ReadLine();
-        if (to == "q" || to == null)
-        {
-            IsOver = true;
-            return;
-        }
-        if (InputChecker4Moves(to) == false)
-        {
-            Console.WriteLine("Bad input!");
-            return;
-        }
-        (toRow, toCol) = LetterConverter(to);
-        MakeMove(fromRow, fromCol, toRow, toCol);
-    }
-    public void MakeMove(int fromRow, int fromCol, int toRow, int toCol)
-    {
+        if (IsOver) return MoveResult.GameOver;
         //check the move, and make the play.
-        if (!IsLegalMove(fromRow, fromCol, toRow, toCol))
-        {
-            Console.WriteLine("Illegal move!");
-            return;
-        }
-        if (IsOwnPiece(toRow, toCol))
-        {
-            Console.WriteLine("You can't capture your own piece!");
-            return;
-        }
-        bool whiteMoved = whitesMove; //save who is moving, ApplyMove switches the turn.
+        if (!IsLegalMove(fromRow, fromCol, toRow, toCol)) return MoveResult.IllegalMove;
+        if (IsOwnPiece(toRow, toCol)) return MoveResult.OwnPiece;
         ApplyMove(fromRow, fromCol, toRow, toCol);
-        PrintBoard();
-        if (IsOver) Console.WriteLine(whiteMoved ? "White won!" : "Black won!");
+        return MoveResult.MoveMade;
     }
 
     //Makes the move silently, no printing and no checks.
@@ -132,22 +58,22 @@ public class ChessGame
             IsOver = true;
         }
         MovePiece(fromRow, fromCol, toRow, toCol);
-        whitesMove = !whitesMove;
+        WhitesMove = !WhitesMove;
         return takenPiece;
     }
     public void UndoMove(int fromRow, int fromCol, int toRow, int toCol, char takenPiece)
     {
         MovePiece(toRow, toCol, fromRow, fromCol);
         _board[toRow, toCol] = takenPiece;
-        whitesMove = !whitesMove;
+        WhitesMove = !WhitesMove;
         IsOver = false;
     }
 
     //is the piece on this square mine?
-    private bool IsOwnPiece(int row, int col)
+    public bool IsOwnPiece(int row, int col)
     {
         char piece = _board[row, col];
-        if (whitesMove) return char.IsUpper(piece);
+        if (WhitesMove) return char.IsUpper(piece);
         return char.IsLower(piece);
     }
 
@@ -263,18 +189,13 @@ public class ChessGame
 
 
     // Move tracker. 
-    public bool whitesMove { get; private set; } = true;
+    public bool WhitesMove { get; private set; } = true;
 
     //What actually makes the piece move. 
     private void MovePiece(int fromRow, int fromColumn, int toRow, int toColumn)
     {
         _board[toRow, toColumn] = _board[fromRow, fromColumn];
         _board[fromRow, fromColumn] = '.';
-    }
-    //To convert letter to usable numbers 
-    private static (int, int) LetterConverter(string square)
-    {
-        return ('8' - square[1], square[0] - 'a');
     }
     //To convert numbers back to a square, like "e4"
     public static string SquareName(int row, int col)

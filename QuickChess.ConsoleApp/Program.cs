@@ -1,6 +1,6 @@
 ﻿ChessGame game = new ChessGame();
 Engine engine = new Engine();
-game.PrintBoard();
+ConsoleUI.PrintBoard(game);
 System.Console.WriteLine("--------------------------------------------------");
 
 while (!game.IsOver)
@@ -10,17 +10,18 @@ while (!game.IsOver)
         System.Console.WriteLine("Draw!");
         break;
     }
-    if (game.whitesMove)
+    if (game.WhitesMove)
     {
-        game.PlayTurn();
+        if (!ConsoleUI.PlayTurn(game)) break; //the player quit
     }
     else
     {
         var (fromRow, fromCol, toRow, toCol) = engine.PickMove(game);
         Console.WriteLine("Engine played: " + ChessGame.SquareName(fromRow, fromCol) + " -> " + ChessGame.SquareName(toRow, toCol));
         game.MakeMove(fromRow, fromCol, toRow, toCol);
+        ConsoleUI.PrintBoard(game);
 
     }
 }
-
+if (game.IsOver) Console.WriteLine(game.WhitesMove ? "Black won!" : "White won!");
 
