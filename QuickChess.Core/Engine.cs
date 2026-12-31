@@ -1,4 +1,4 @@
-class Engine
+public class Engine
 {
     private Random _random = new Random();
     //Pieces values.
@@ -16,7 +16,7 @@ class Engine
         };
     }
 
-    //Random move picer. 
+    //Picks the best move for black. If several are equally good, picks one of them at random.
     public (int, int, int, int) PickMove(ChessGame game)
     {
         int bestScore = 100000;
@@ -64,13 +64,13 @@ class Engine
         if (game.IsOver || depth == 0) return Evaluate(game);
         List<(int, int, int, int)> legalMoves = game.GetLegalMoves();
         if (legalMoves.Count == 0) return 0;
-        int best = game.whitesMove ? int.MinValue : int.MaxValue;
+        int best = game.WhitesMove ? int.MinValue : int.MaxValue;
         foreach (var (fromRow, fromCol, toRow, toCol) in legalMoves)
         {
             char takenPiece = game.ApplyMove(fromRow, fromCol, toRow, toCol);
             int score = Search(game, depth - 1, alpha, beta);
             game.UndoMove(fromRow, fromCol, toRow, toCol, takenPiece);
-            if (game.whitesMove)
+            if (game.WhitesMove)
             {
                 if (score > best) best = score;
                 if (best > alpha) alpha = best;

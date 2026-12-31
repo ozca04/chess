@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="QuickChess.ConsoleApp/QuickChess.ConsoleApp.csproj" />
+  <Project Path="QuickChess.Core/QuickChess.Core.csproj" />
+</Solution>
